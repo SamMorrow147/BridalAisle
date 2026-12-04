@@ -56,7 +56,6 @@ export default function NovemberEventPopup() {
             src="/name-our-bear/name-our-bear.png"
             alt="Carved wooden bear wearing a tuxedo outside Bridal Aisle Boutique"
           />
-          <p className="nov-popup-kicker">The Woods Men&apos;s Suits</p>
           <h2 id="nov-popup-title" className="nov-popup-title">
             Help Us Name Our Bear!
           </h2>
