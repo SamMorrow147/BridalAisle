@@ -6,10 +6,9 @@ import HideOnWoods from '@/components/HideOnWoods';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import NovemberEventPopup from '@/components/NovemberEventPopup';
+import { NAME_OUR_BEAR_POPUP_LIVE } from '@/app/lib/nameOurBear';
 import { SITE_URL } from '@/app/lib/site';
 import './globals.css';
-
-const novemberEventLive = Date.now() < Date.UTC(2026, 11, 1, 6, 0, 0);
 
 export const metadata: Metadata = {
   title: 'Bridal Aisle Boutique | Minnesota\'s Premier Bridal & Formalwear Destination',
@@ -84,8 +83,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           }}
         />
         {/* End Google Tag Manager */}
-        {/* Mailchimp returns after the November event window so it doesn't fight the event popup */}
-        {!novemberEventLive && (
+        {/* Mailchimp stays off while the Name Our Bear popup is live so the two don't stack */}
+        {!NAME_OUR_BEAR_POPUP_LIVE && (
           <script
             id="mcjs"
             dangerouslySetInnerHTML={{
@@ -125,13 +124,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div className="announcement-bar">
           <div className="announcement-content">
             <div className="announcement-spacer" aria-hidden="true" />
-            {novemberEventLive ? (
-              <Link href="/a-very-marry-day" className="announcement-text">
-                Join Us Nov. 29 for A Very Marry Day
-              </Link>
-            ) : (
-              <h3 className="announcement-text">Now in Our New Location</h3>
-            )}
+            <Link href="/name-our-bear" className="announcement-text">
+              Help Us Name Our Bear
+            </Link>
             <a href="tel:(763) 220-2319" className="announcement-phone">(763) 220-2319</a>
           </div>
         </div>

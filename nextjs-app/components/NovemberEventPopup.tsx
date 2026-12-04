@@ -2,14 +2,14 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import AddToCalendar from '@/components/AddToCalendar';
+import Link from 'next/link';
+import {
+  NAME_OUR_BEAR_FB_URL,
+  NAME_OUR_BEAR_POPUP_LIVE,
+  trackNameOurBearClick,
+} from '@/app/lib/nameOurBear';
 
-const STORAGE_KEY = 'nov-event-popup-dismissed';
-
-function isEventWindow(now: Date) {
-  const end = new Date(2026, 10, 30, 23, 59, 59);
-  return now.getTime() <= end.getTime();
-}
+const STORAGE_KEY = 'popup_name_our_bear_2026';
 
 export default function NovemberEventPopup() {
   const router = useRouter();
@@ -21,7 +21,7 @@ export default function NovemberEventPopup() {
   }, []);
 
   useEffect(() => {
-    if (!isEventWindow(new Date())) return;
+    if (!NAME_OUR_BEAR_POPUP_LIVE) return;
     if (sessionStorage.getItem(STORAGE_KEY)) return;
     const timer = window.setTimeout(() => setOpen(true), 450);
     return () => window.clearTimeout(timer);
@@ -46,43 +46,47 @@ export default function NovemberEventPopup() {
   return (
     <div className="nov-popup" role="dialog" aria-modal="true" aria-labelledby="nov-popup-title">
       <button className="nov-popup-backdrop" type="button" aria-label="Close" onClick={close} />
-      <div className="nov-popup-stage">
-        <figure className="nov-polaroid nov-polaroid-left">
-          <img src="/november-event/santa.jpg" alt="Santa holding a young girl" />
-          <figcaption>Nov. 29</figcaption>
-        </figure>
-        <div className="nov-popup-card">
-          <button className="nov-popup-close" type="button" aria-label="Close" onClick={close}>
-            <span aria-hidden="true">×</span>
-          </button>
-          <p className="nov-popup-kicker">Sunday, Nov. 29</p>
+      <div className="nov-popup-card">
+        <button className="nov-popup-close" type="button" aria-label="Close" onClick={close}>
+          <span aria-hidden="true">×</span>
+        </button>
+        <div className="nov-popup-scroll">
+          <img
+            className="nov-popup-image"
+            src="/name-our-bear/name-our-bear.png"
+            alt="Carved wooden bear wearing a tuxedo outside Bridal Aisle Boutique"
+          />
+          <p className="nov-popup-kicker">The Woods Men&apos;s Suits</p>
           <h2 id="nov-popup-title" className="nov-popup-title">
-            <span>A Very</span>
-            <span>Marry Day</span>
+            Help Us Name Our Bear!
           </h2>
-          <p className="nov-popup-when">Santa, 10am – 3pm</p>
           <p className="nov-popup-copy">
-            Our Community&apos;s beloved Santa from The Woods returns with reindeer and elves Sparkle &amp; Sprinkle. Anniversary celebrations all November!
+            Our carved wooden bear just got suited up in a tux, and he&apos;s ready to represent The Woods Men&apos;s Suits. Now he needs a name. Outdoorsy, dapper, funny, totally unique? Drop your ideas on our Facebook post!
           </p>
           <div className="nov-popup-actions">
-            <AddToCalendar className="nov-popup-btn" />
-            <button
-              type="button"
-              className="nov-popup-btn nov-popup-btn-line"
-              onClick={() => {
+            <a
+              className="nov-popup-btn"
+              href={NAME_OUR_BEAR_FB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackNameOurBearClick('popup')}
+            >
+              Suggest a Name on Facebook
+            </a>
+            <Link
+              href="/name-our-bear"
+              className="nov-popup-learn"
+              onClick={(event) => {
+                event.preventDefault();
                 sessionStorage.setItem(STORAGE_KEY, '1');
                 setOpen(false);
-                router.push('/a-very-marry-day');
+                router.push('/name-our-bear');
               }}
             >
-              More Information
-            </button>
+              Learn more
+            </Link>
           </div>
         </div>
-        <figure className="nov-polaroid nov-polaroid-right">
-          <img src="/november-event/bride.jpg" alt="Bride in the snow holding a winter bouquet" />
-          <figcaption>Anniversary</figcaption>
-        </figure>
       </div>
     </div>
   );

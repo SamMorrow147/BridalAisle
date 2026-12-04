@@ -13,6 +13,20 @@ const nextConfig = {
   trailingSlash: false,
   // Skip trailing slash redirects during middleware to avoid conflicts
   skipTrailingSlashRedirect: false,
+  async redirects() {
+    return [
+      {
+        source: '/a-very-marry-day',
+        destination: '/name-our-bear',
+        statusCode: 301,
+      },
+      {
+        source: '/a-very-marry-day/:path*',
+        destination: '/name-our-bear',
+        statusCode: 301,
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;
