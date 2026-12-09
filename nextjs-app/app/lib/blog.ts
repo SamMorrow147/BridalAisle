@@ -2,7 +2,7 @@ import postsData from '@/content/blog/posts.json';
 
 export type BlogBlock =
   | { type: 'paragraph'; text: string }
-  | { type: 'heading'; text: string }
+  | { type: 'heading'; text: string; level?: 2 | 3 }
   | { type: 'table'; headers: string[]; rows: string[][] }
   | { type: 'list'; items: string[] }
   | { type: 'takeaways'; heading?: string; items: string[] }
@@ -19,6 +19,11 @@ export type BlogPost = {
   date: string;
   excerpt: string;
   seoTitle?: string;
+  keywords?: string;
+  image?: string;
+  imageAlt?: string;
+  imageCredit?: string;
+  storeDescription?: string;
   paragraphs?: string[];
   blocks?: BlogBlock[];
   faqs?: BlogFaq[];

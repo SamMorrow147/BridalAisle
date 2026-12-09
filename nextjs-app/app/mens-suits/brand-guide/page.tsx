@@ -13,62 +13,107 @@ const COLORS = [
   { name: 'Walnut', hex: '#57402F', use: 'Rent section' },
 ];
 
-const MULTI_COLOR = [
-  {
-    name: 'Dark backgrounds',
-    detail: 'Bone and brass',
-    file: 'the-woods-logo-on-dark',
-    png: 'bone-brass',
-    well: 'dark',
-  },
-  {
-    name: 'Light backgrounds',
-    detail: 'Forest and walnut',
-    file: 'the-woods-logo-on-light',
-    png: 'forest-walnut',
-    well: 'light',
-  },
+const MULTI = [
+  { name: 'Dark backgrounds', detail: 'Bone and brass', key: 'bone-brass', well: 'dark' },
+  { name: 'Light backgrounds', detail: 'Forest and walnut', key: 'forest-walnut', well: 'light' },
 ];
 
 const SOLID = [
-  { name: 'Bone', hex: '#F1EADF', file: 'the-woods-logo-solid-bone', png: 'bone', well: 'dark' },
-  { name: 'Brass', hex: '#A99A6F', file: 'the-woods-logo-solid-brass', png: 'brass', well: 'dark' },
-  { name: 'Forest', hex: '#24362C', file: 'the-woods-logo-solid-forest', png: 'forest', well: 'light' },
-  { name: 'Walnut', hex: '#57402F', file: 'the-woods-logo-solid-walnut', png: 'walnut', well: 'light' },
+  { name: 'Bone', hex: '#F1EADF', key: 'bone', well: 'dark' },
+  { name: 'Brass', hex: '#A99A6F', key: 'brass', well: 'dark' },
+  { name: 'Forest', hex: '#24362C', key: 'forest', well: 'light' },
+  { name: 'Walnut', hex: '#57402F', key: 'walnut', well: 'light' },
 ];
 
+// The stacked lockup kept its original file names.
+const STACKED_SVG: Record<string, string> = {
+  'bone-brass': 'the-woods-logo-on-dark',
+  'forest-walnut': 'the-woods-logo-on-light',
+  bone: 'the-woods-logo-solid-bone',
+  brass: 'the-woods-logo-solid-brass',
+  forest: 'the-woods-logo-solid-forest',
+  walnut: 'the-woods-logo-solid-walnut',
+};
+
+type Mark = 'stacked' | 'horizontal' | 'icon';
+
+const SIZES: Record<Mark, [number, number]> = {
+  stacked: [2528, 1964],
+  horizontal: [3674, 1085],
+  icon: [1281, 1085],
+};
+
+function files(mark: Mark, key: string) {
+  if (mark === 'stacked') {
+    return {
+      svg: `/mens-suits/logo/${STACKED_SVG[key]}.svg?v=title`,
+      png: `/mens-suits/logo/png/${key}.png?v=title`,
+    };
+  }
+  return {
+    svg: `/mens-suits/logo/${mark}/the-woods-${mark}-${key}.svg?v=title`,
+    png: `/mens-suits/logo/${mark}/png/${key}.png?v=title`,
+  };
+}
+
 function LogoFile({
+  mark,
   name,
   detail,
-  file,
-  png,
+  fileKey,
   well,
 }: {
+  mark: Mark;
   name: string;
   detail: string;
-  file: string;
-  png: string;
+  fileKey: string;
   well: string;
 }) {
+  const { svg, png } = files(mark, fileKey);
+  const [width, height] = SIZES[mark];
   return (
     <figure>
       <div className={`woods-guide-download-preview woods-guide-download-${well}`}>
-        <img
-          src={`/mens-suits/logo/${file}.svg?v=final`}
-          alt={`${name} Woods lockup`}
-          width={2528}
-          height={1964}
-        />
+        <img src={svg} alt={`${name} Woods ${mark} logo`} width={width} height={height} />
       </div>
       <figcaption>
         {name}
         <span>{detail}</span>
       </figcaption>
       <div className="woods-guide-download-links">
-        <a href={`/mens-suits/logo/${file}.svg?v=final`} download>SVG</a>
-        <a href={`/mens-suits/logo/png/${png}.png?v=colors`} download>PNG</a>
+        <a href={svg} download>SVG</a>
+        <a href={png} download>PNG</a>
       </div>
     </figure>
+  );
+}
+
+function DownloadAll({ zip }: { zip: string }) {
+  return (
+    <div className="woods-guide-download-links woods-guide-download-all">
+      <a href={`/mens-suits/logo/${zip}-svg.zip`} download>Download all SVG</a>
+      <a href={`/mens-suits/logo/${zip}-png.zip`} download>Download all PNG</a>
+    </div>
+  );
+}
+
+function MultiAndSolid({ mark }: { mark: Mark }) {
+  return (
+    <>
+      <h3 className="woods-guide-download-heading">Multi-color</h3>
+      <div className="woods-guide-downloads">
+        {MULTI.map((logo) => (
+          <LogoFile key={logo.key} mark={mark} fileKey={logo.key} name={logo.name} detail={logo.detail} well={logo.well} />
+        ))}
+      </div>
+
+      <h3 className="woods-guide-download-heading">Solid</h3>
+      <div className="woods-guide-downloads">
+        {SOLID.map((logo) => (
+          <LogoFile key={logo.key} mark={mark} fileKey={logo.key} name={logo.name} detail={logo.hex} well={logo.well} />
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -83,45 +128,30 @@ export default function WoodsBrandGuidePage() {
           <p>
             Trees, then The Woods, then Men&apos;s Suits, then by Bridal Aisle. Header, footer, and the phone menu use the multi-color mark on dark. Files are transparent.
           </p>
+          <DownloadAll zip="the-woods-logos" />
+          <MultiAndSolid mark="stacked" />
+        </section>
 
-          <div className="woods-guide-download-links woods-guide-download-all">
-            <a href="/mens-suits/logo/the-woods-logos-svg.zip" download>Download all SVG</a>
-            <a href="/mens-suits/logo/the-woods-logos-png.zip" download>Download all PNG</a>
-          </div>
+        <section>
+          <h2>Horizontal</h2>
+          <p>
+            Trees on the left, the words on the right. For wide, short spaces: email signatures, web headers, social banners, and signage. Same colors as the lockup.
+          </p>
+          <DownloadAll zip="the-woods-horizontal" />
+          <MultiAndSolid mark="horizontal" />
+        </section>
 
-          <h3 className="woods-guide-download-heading">Multi-color</h3>
-          <div className="woods-guide-downloads">
-            {MULTI_COLOR.map((logo) => (
-              <LogoFile key={logo.file} {...logo} />
-            ))}
-          </div>
-
+        <section>
+          <h2>Icon</h2>
+          <p>
+            The trees on their own. For profile pictures, favicons, stickers, tags, and embroidery, where the name already appears nearby or there is no room for it. One ink only.
+          </p>
+          <DownloadAll zip="the-woods-icon" />
           <h3 className="woods-guide-download-heading">Solid</h3>
-          <div className="woods-guide-downloads">
+          <div className="woods-guide-downloads woods-guide-downloads-icon">
             {SOLID.map((logo) => (
-              <LogoFile key={logo.file} {...logo} detail={logo.hex} />
+              <LogoFile key={logo.key} mark="icon" fileKey={logo.key} name={logo.name} detail={logo.hex} well={logo.well} />
             ))}
-          </div>
-
-          <div className="woods-guide-rules">
-            <div>
-              <h3>Use</h3>
-              <ul>
-                <li>Multi-color on the site: bone and brass on forest or walnut.</li>
-                <li>Multi-color on bone or white: forest trees, walnut name, lines, and small type.</li>
-                <li>A solid file when the whole mark has to be one ink.</li>
-                <li>Bone and brass solids on dark. Forest and walnut solids on light.</li>
-              </ul>
-            </div>
-            <div>
-              <h3>Leave out</h3>
-              <ul>
-                <li>Suits on its own, or A department of Bridal Aisle.</li>
-                <li>Men&apos;s Suits beside The Woods instead of under it.</li>
-                <li>The trees without the words.</li>
-                <li>Colors outside this set.</li>
-              </ul>
-            </div>
           </div>
         </section>
 

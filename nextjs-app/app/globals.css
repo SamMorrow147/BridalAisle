@@ -6443,6 +6443,46 @@ a.announcement-text:hover {
   margin: 0.75rem 0 0;
 }
 
+.blog-banner {
+  margin: 2rem 0 0;
+}
+
+.blog-banner img {
+  display: block;
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.blog-banner figcaption {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #827270;
+  margin-top: 0.65rem;
+}
+
+.blog-post-body a {
+  color: #827270;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.blog-post-body a:hover {
+  color: #2f3233;
+}
+
+.blog-post-subheading {
+  font-family: 'libre-caslon-display', serif;
+  font-size: 1.45rem;
+  color: #827270;
+  font-weight: 400;
+  margin: 2.25rem 0 1rem;
+  line-height: 1.3;
+}
+
 .blog-post-body p {
   font-family: 'raleway', sans-serif;
   font-size: 1.05rem;
@@ -6580,6 +6620,14 @@ a.announcement-text:hover {
 
   .blog-post-heading {
     font-size: 1.4rem;
+  }
+
+  .blog-banner img {
+    height: 240px;
+  }
+
+  .blog-post-subheading {
+    font-size: 1.25rem;
   }
 
   .blog-table td:first-child {
@@ -9284,6 +9332,16 @@ body:has(.woods-page) > footer.main-footer {
   grid-template-columns: repeat(3, 1fr);
 }
 
+.woods-guide-downloads-icon {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.woods-guide-downloads-icon .woods-guide-download-preview img {
+  width: auto;
+  max-width: 100%;
+  height: 110px;
+}
+
 .woods-guide-downloads figure {
   margin: 0;
 }
@@ -9358,6 +9416,10 @@ body:has(.woods-page) > footer.main-footer {
   .woods-guide-downloads,
   .woods-guide-downloads-solid {
     grid-template-columns: 1fr;
+  }
+
+  .woods-guide-downloads-icon {
+    grid-template-columns: 1fr 1fr;
   }
 
   .woods-guide-swatches {
